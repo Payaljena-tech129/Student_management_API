@@ -1,24 +1,17 @@
 # Student Management API
 
-An advanced Python application built using FastAPI and SQLAlchemy to manage student records through RESTful API endpoints.
+An Advanced Python Capstone Project built using **FastAPI, SQLAlchemy and SQLite**.
 
 ## Project Overview
 
-The Student Management API allows users to create, retrieve, update, and delete student records. It uses SQLite for data storage, SQLAlchemy ORM for database operations, and API-key authentication to protect endpoints.
+The Student Management API is a RESTful backend application that allows users to manage student records through API endpoints.
 
-## Features
+It supports CRUD operations, API-key authentication, data validation, database integration and application logging.
 
-- Create student records.
-- Retrieve all students.
-- Retrieve an individual student by ID.
-- Update student information.
-- Delete student records.
-- API-key authentication.
-- Input validation using Pydantic.
-- Database integration using SQLAlchemy ORM.
-- Exception handling for database errors.
-- Application logging with rotating log files.
-- Interactive API documentation using Swagger UI.
+## Live Demo
+
+- **Live API:** https://student-management-api-08vn.onrender.com
+- **Swagger Documentation:** https://student-management-api-08vn.onrender.com/docs
 
 ## Technologies Used
 
@@ -29,6 +22,30 @@ The Student Management API allows users to create, retrieve, update, and delete 
 - Pydantic
 - Uvicorn
 - Git and GitHub
+- Render
+
+## Features
+
+- Create student records.
+- Retrieve all student records.
+- Retrieve individual students by ID.
+- Update student information.
+- Delete student records.
+- API-key authentication.
+- Request data validation.
+- Application logging.
+- RESTful API architecture.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Home |
+| GET | `/students` | Get all students |
+| POST | `/students` | Add a student |
+| GET | `/students/{student_id}` | Get student by ID |
+| PUT | `/students/{student_id}` | Update student |
+| DELETE | `/students/{student_id}` | Delete student |
 
 ## Project Structure
 
@@ -46,62 +63,88 @@ Student_Management_API/
 │   └── logging_config.py
 │
 ├── logs/
-│   └── app.log
-│
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
-└── README.md
+├── README.md
+└── students.db
 ```
 
 ## Installation and Setup
 
-### 1. Clone the repository
+1. Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Payaljena-tech129/Student_management_API.git
+```
+
+2. Navigate to the project directory:
+
+```bash
 cd Student_Management_API
 ```
 
-### 2. Create a virtual environment
+3. Create a virtual environment:
 
 ```bash
 python -m venv venv
 ```
 
-### 3. Activate the virtual environment
+4. Activate the virtual environment:
 
-Windows Git Bash:
+Windows:
 
 ```bash
-source venv/Scripts/activate
+venv\Scripts\activate
 ```
 
-### 4. Install dependencies
+5. Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Configure the API key
+6. Configure the `STUDENT_API_KEY` environment variable with your own secret key.
 
-Windows Git Bash:
-
-```bash
-export STUDENT_API_KEY="your-secret-key"
-```
-
-Use your own secret key. Never publish your actual API key.
-
-### 6. Start the application
+7. Run the application:
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
-## API Documentation
+8. Open the API documentation:
 
-Once the application is running, open:
+```text
+http://127.0.0.1:8000/docs
+```
 
-- Swagger UI: http://127.0.0.1:8000/docs
-- ReDoc: http://127.0.0.1:8000
+## Testing
+
+The API was tested using Swagger UI.
+
+All five CRUD operations were successfully tested, returning HTTP 200 responses.
+
+## Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+- Python backend development.
+- REST API development using FastAPI.
+- SQLite database integration.
+- SQLAlchemy ORM.
+- CRUD operations.
+- API-key authentication.
+- Pydantic data validation.
+- Application logging.
+- Git and GitHub.
+- Cloud deployment using Render.
+
+## Author
+
+**Payal Jena**
+
+GitHub: https://github.com/Payaljena-tech129
+
+---
+
+*Developed as an Advanced Python Capstone Project.*
