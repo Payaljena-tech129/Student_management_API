@@ -85,13 +85,13 @@ pip install -r requirements.txt
 
 ### 5. Configure the API key
 
-Set your own secret API key before starting the application.
-
 Windows Git Bash:
 
 ```bash
 export STUDENT_API_KEY="your-secret-key"
 ```
+
+Use your own secret key. Never publish your actual API key.
 
 ### 6. Start the application
 
@@ -104,38 +104,4 @@ uvicorn app.main:app --reload
 Once the application is running, open:
 
 - Swagger UI: http://127.0.0.1:8000/docs
-- ReDoc: http://127.0.0.1:8000/redoc
-
-## API Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/` | Check application status |
-| POST | `/students` | Add a student |
-| GET | `/students` | Retrieve all students |
-| GET | `/students/{student_id}` | Retrieve a student |
-| PUT | `/students/{student_id}` | Update student information |
-| DELETE | `/students/{student_id}` | Delete a student |
-
-## Authentication
-
-Protected endpoints require an API key.
-
-Add the following header to your API request:
-
-```text
-X-API-Key: your-secret-key
-```
-
-In Swagger UI, click **Authorize** and enter your configured API key.
-
-## Database Schema
-
-The application uses an SQLite database with the following student table:
-
-| Column | Data Type | Description |
-|---|---|---|
-| id | Integer | Primary key |
-| name | String | Student name |
-| age | Integer | Student age |
-| course
+- ReDoc: http://127.0.0.1:8000
